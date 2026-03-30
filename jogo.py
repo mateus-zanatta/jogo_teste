@@ -68,9 +68,30 @@ def faz_aposta(num):
             time.sleep(2)
     return x, y
 
+def verifica_aposta():
+    faltam = 0
+    for i in range(4):
+        for j in range(4):
+            if apostas[i][j] == "🤣"
+            faltam += 1
+    return faltam
+
+
 while True:
     x1, y1 = faz_aposta(1)
     x2, y2 = faz_aposta(2)
     mostra_apostas()
 
+    if apostas[x1][y1] == apostas[x2][y2]:
+        print("Parabens")
+        time.sleep(2)
+    else:
+        print("Errou")
+        time.sleep(4)
+        apostas[x1][y1] = "🤣"
+        apostas[x2][y2] = "🤣"
+
+        continuar = input("Continuar? (S/N): ").upper()
+        if continuar == "N":
+            break
     break
